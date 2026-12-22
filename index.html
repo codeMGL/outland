@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outland • Dust Run</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#acdded;color:white;font: bold 15px Arial,sans-serif;user-select:none}
+#hud{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#14263555,transparent 23%,transparent 73%,#21171abd);text-shadow:0 2px 4px #25151066}
+header,#status,#dash,#controls,#nav,#radar,#target,#flash{position:absolute}
+header{left:3%;top:4%}h1{font:italic 1000 34px/1 Arial;letter-spacing:-2px;margin:0 0 20px;transform:skew(-5deg)}
+i{display:inline-block;background:#ff6925;width:8px;height:.81em;transform:skew(-19deg);margin-right:4px}i:nth-child(2){background:#ff9932}i:nth-child(3){background:#ffd34c;margin-right:11px}
+#task{padding:10px 24px 10px 13px;border-left:4px solid #ffbd38;background:linear-gradient(100deg,#191e26da,#191e2680);clip-path:polygon(0 0,100% 0,95% 100%,0 100%)}
+small{display:block;font:800 11px Arial;letter-spacing:2px;margin-bottom:6px;color:#ffca51}b{color:#ffcb4b;margin-left:14px}
+#radar{right:3%;top:4%;width:min(16vw,164px);border:2px solid #ffffffac;border-radius:50%;box-shadow:0 3px 14px #0003}
+#nav{left:50%;transform:translateX(-50%);top:4%;width:30vw;height:52px}
+#target,#flash{transform:translate(-50%,-100%);text-align:center;font-size:14px;text-shadow:0 2px 4px #362418}
+#target div{width:24px;height:24px;transform:rotate(45deg);background:#ffb51c;border:3px solid white;margin:9px auto;box-shadow:0 2px 5px #50391f80}
+#target div:after{content:'';position:absolute;inset:6px;background:#322519}
+#flash{top:29%;left:50%;font:italic 900 24px Arial}
+#status,#dash{bottom:6%;width:min(21vw,240px);font-style:italic}#status{left:3%}#dash{right:3%;text-align:right}
+#health{font-size:23px}#speed{font-size:clamp(34px,5vw,71px);letter-spacing:-3px}label{letter-spacing:1px;font-size:12px}
+.bar{margin-top:7px;transform:skew(-16deg);background:#121c27a6;mask:repeating-linear-gradient(90deg,black 0 9%,transparent 9% 10%)}
+.bar div{height:11px;background:#65f4c9}#boost{background:#ffba39}
+#controls{left:50%;bottom:6%;transform:translateX(-50%);font-size:12px;white-space:nowrap;display:flex;gap:14px;align-items:center}
+kbd{font:700 11px Arial;display:inline-block;padding:5px 7px;border:1px solid #fff9;border-radius:4px;background:#19191eb0;margin-right:4px}
+dialog{background:#19232cf5;color:white;padding:36px;border:none;border-top:5px solid orange;text-align:center;max-width:400px;line-height:1.55}dialog::backdrop{background:#13151a66}button{background:#ffc139;color:#16202a;border:none;font:900 italic 17px Arial;padding:12px 30px;cursor:pointer}
+@media(max-width:950px){#controls{bottom:1%;gap:6px}header{zoom:.75}#status,#dash{bottom:10%}}
+#best{display:block;color:#89ffff;margin:10px 0;font-size:11px;letter-spacing:1px}
+#stats,#reward{white-space:pre;font-size:12px;letter-spacing:.5px;padding:7px 10px;background:#111b26da;width:fit-content}
+#stats{color:#ffdc75;margin-top:5px}#reward{color:#74ffd5}
+#boss{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:min(32vw,420px);text-align:center;background:#171b28db;padding:7px 16px;letter-spacing:2px;font-style:italic}
+#bossHP{background:#ff4141;height:8px}#boss.danger{background:#aa1622}
+#repair{display:block;font: bold 12px Arial;margin-bottom:8px}
+</style>
+<body><div id="hud">
+<header><h1><i></i><i></i><i></i>OUTLAND</h1><div id="task"><small id="zone">DUST VALLEY</small><span id="objective">Destroy raiders</span> <b id="score">0 / 16</b></div>
+<div id="stats"></div><span id="best"></span><div id="reward" hidden></div></header>
+<div id="boss" hidden><span id="bossName"></span><div class="bar"><div id="bossHP"></div></div></div>
+<canvas id="nav" width="720" height="104"></canvas><canvas id="radar" width="340" height="340"></canvas>
+<div id="target"><span id="distance"></span><div></div></div><div id="flash"></div>
+<div id="status"><span id="repair"><kbd>F</kbd> Repair +30 &nbsp; $100</span><span id="health">100</span> <label> / 100 &nbsp; ARMOR</label><div class="bar"><div id="hp"></div></div></div>
+<div id="controls"><span><kbd>WASD</kbd> Drive</span><span><kbd>SHIFT</kbd> Boost</span><span><kbd>SPACE</kbd> Fire</span><span><kbd>ESC</kbd> Pause</span></div>
+<div id="dash"><span id="speed">000</span> <label>KM/H</label><div class="bar"><div id="boost"></div></div></div>
+</div>
+<dialog id="menu"><h1 id="title"></h1><p id="info"></p><button id="resume"></button></dialog>
+<script src="three.min.js"></script><script src="game.js"></script></body></html>
